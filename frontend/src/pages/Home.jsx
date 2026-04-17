@@ -21,8 +21,16 @@ export default function Home() {
       console.log(err)
     }
   }
-  function handleAddToCart(id){
-    
+  async function handleAddToCart(id){
+    try{
+      await axios.post("/cart/add", {productId:id,quantity:1})
+        .then(res=>{
+          alert("Product added successfully")
+        })
+    }
+    catch(err){
+      console.log("error from add function",err)
+    }
   }
   return (
     <div className='container'>

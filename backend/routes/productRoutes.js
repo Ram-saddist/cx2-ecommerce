@@ -106,9 +106,9 @@ router.get("/image/:id", async (req, res) => {
 
 router.get("/all-products", async (req, res) => {
     try {
-        console.log("-------------")
+       
         const products = await Product.find()
-        console.log(products)
+        //console.log(products)
         res.status(200).json(products)
 
     } catch (err) {

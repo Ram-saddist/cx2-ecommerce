@@ -12,7 +12,7 @@ router.post("/regenerate-access-token", async (req, res) => {
     }
     try {
         const decoded = jwt.verify(refreshToken, process.env.JWT_REFRESH_TOKEN)
-        const user = await SellerSchema.findById(decoded.id)
+        let user = await SellerSchema.findById(decoded.id)
         if (!user) {
             user = await BuyerSchema.findById(decoded.id)
         }
