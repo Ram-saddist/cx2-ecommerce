@@ -39,7 +39,6 @@ export default function Navigation() {
       {
         user?.role === "buyer" && (
           <>
-            <Link to="/buyer/dashboard">Dashboard</Link>
             <Link to="/buyer/cart">Cart</Link>
             <Link to="/buyer/order">Orders</Link>
             <Link onClick={handleLogout}>Logout</Link>

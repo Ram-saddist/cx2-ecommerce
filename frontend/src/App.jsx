@@ -10,6 +10,10 @@ import AddProduct from './pages/Seller/AddProduct.jsx'
 import Home from './pages/Home.jsx'
 import BuyerLogin from './pages/Buyer/BuyerLogin.jsx'
 import BuyerRegister from './pages/Buyer/BuyerRegister.jsx'
+import CartPage from './pages/Buyer/CartPage.jsx'
+import Checkout from './pages/Buyer/Checkout.jsx'
+import PaymentSuccess from './pages/Buyer/PaymentSuccess.jsx'
+import PaymentFailure from './pages/Buyer/PaymentFailure.jsx'
 
 export default function App() {
   return (
@@ -32,6 +36,27 @@ export default function App() {
               </ProtectedRoutes>
             }
           />
+
+          <Route 
+            path="/buyer/cart" 
+            element={
+              <ProtectedRoutes roles={["buyer"]}>
+                <CartPage/>
+              </ProtectedRoutes>
+            }
+          />
+
+          <Route 
+            path="/buyer/checkout" 
+            element={
+              <ProtectedRoutes roles={["buyer"]}>
+                <Checkout/>
+              </ProtectedRoutes>
+            }
+          />
+          <Route path="/payment-success" element={<PaymentSuccess/>}/>
+          <Route path="/payment-failure" element={<PaymentFailure/>}/>
+
         </Routes>
       </BrowserRouter>
     </div>

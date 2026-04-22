@@ -64,11 +64,14 @@ router.put("/update",
     async( req,res)=>{
         try{
             const {productId,quantity}= req.body 
+            console.log("******",productId,quantity)
             const cart=await Cart.findOne({buyer:req.user.id})
             const item=cart.items.find(i=>i.product.toString()===productId)
             if(item){
                 item.quantity=quantity
             }
+            await cart.save()
+            return res.status(200).json({message:"Updated qunatity"})
         }
         catch(err){
             console.log("error from cart update route",err)
